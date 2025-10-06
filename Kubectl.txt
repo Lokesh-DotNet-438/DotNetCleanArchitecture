@@ -1,0 +1,63 @@
+kubectl apply -f pod.yml  -------> Cmd for apply yaml file in kubernets
+kubectl get pod   ------------> check status.
+kubectl describe pod my-first-Pod(neme od the pod) -- > detailes of the pod
+kubecl delete pod my-first-pod(name of the pod) -- deleting the pod
+
+
+1. Cluster Info:
+kubectl version                 # Show kubectl & cluster version
+kubectl cluster-info            # Show cluster details
+kubectl get nodes               # List all nodes
+kubectl describe node <node>    # Detailed info about a node
+
+2. Pods
+kubectl get pods                           # List all pods
+kubectl get pods -o wide                   # With more details
+kubectl describe pod <pod-name>            # Details of a pod
+kubectl logs <pod-name>                    # Show logs from a pod
+kubectl exec -it <pod-name> -- /bin/bash   # Access pod container shell
+kubectl delete pod <pod-name>              # Delete a pod
+
+3. Deployments
+kubectl get deployments                    # List deployments
+kubectl create deployment myapp --image=nginx   # Create deployment quickly
+kubectl apply -f deployment.yaml           # Apply YAML file
+kubectl scale deployment myapp --replicas=3     # Scale replicas
+kubectl rollout status deployment/myapp    # Check rollout status
+kubectl rollout history deployment/myapp   # Check history
+kubectl rollout undo deployment/myapp      # Rollback to previous version
+
+4. Services
+kubectl get svc                            # List services
+kubectl expose pod mypod --type=NodePort --port=80  # Create service
+kubectl describe svc <service-name>        # Service details
+
+5. ConfigMaps & Secrets
+kubectl get configmap                      # List configmaps
+kubectl describe configmap <name>          # Details
+
+kubectl get secret                         # List secrets
+kubectl describe secret <name>             # Details
+
+6. Namespaces
+kubectl get namespaces                     # List all namespaces
+kubectl create namespace dev               # Create namespace
+kubectl config set-context --current --namespace=dev  # Switch default namespace
+
+7. Debugging
+kubectl describe <resource> <name>         # Debug details
+kubectl logs <pod-name>                    # Pod logs
+kubectl top pod                            # Check CPU/Memory usage
+kubectl get events --sort-by=.metadata.creationTimestamp   # Show events
+
+8. Delete Resources
+kubectl delete pod <pod-name>              # Delete single pod
+kubectl delete deployment <name>           # Delete deployment
+kubectl delete -f file.yaml                # Delete from file
+kubectl delete all --all                   # Delete everything (careful!)
+
+9. Apply & Dry Run
+kubectl apply -f file.yaml                 # Apply manifest
+kubectl delete -f file.yaml                # Delete manifest
+kubectl create -f file.yaml --dry-run=client -o yaml   # Generate YAML without creating
+

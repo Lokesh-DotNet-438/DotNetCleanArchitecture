@@ -1,0 +1,15 @@
+apiVersion v1  -> Pod belongings to The Core API grop
+kind - > we are creating Pod resource
+metadata ->  1. neme : Pod's unique Name
+             2, labels: key value pairs for grouping selection
+spec  -> defines how the pod shoud run
+    Containers : list of  containres inside the pod
+      .name: naem of the Containers
+       image : Docker image
+       ports : port exposed to the container.
+
+
+kubectl apply -f pod.yml  -------> Cmd for apply yaml file in kubernets
+kubectl get pod   ------------> check status.
+kubectl describe pod my-first-Pod(neme od the pod) -- > detailes of the pod
+kubecl delete pod my-first-pod(name of the pod) -- deleting the pod
